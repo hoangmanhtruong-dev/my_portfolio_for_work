@@ -1,207 +1,117 @@
-# Hoàng Mạnh Trường · Portfolio
+# Hoàng Mạnh Trường — Portfolio & MTD Studio
 
-[![Java](https://img.shields.io/badge/Java-25-ED8B00?logo=openjdk&logoColor=white)](https://www.oracle.com/java/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.16-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
-[![MySQL](https://img.shields.io/badge/Database-MySQL%20(Aiven)-4479A1?logo=mysql&logoColor=white)](https://aiven.io/)
-[![License](https://img.shields.io/badge/License-Private-lightgrey.svg)]()
+Personal website of **Hoàng Mạnh Trường**, an IT student at VNU-UET and the developer behind **MTD Studio**. The site brings together selected Windows apps and web tools, project case studies, and an online CV.
 
-Personal website of **Hoàng Mạnh Trường**, a second-year IT student at VNU-UET who builds Windows apps and web tools under the name **MTD Studio**.
+Spring Boot serves both the site and its REST API. The frontend uses HTML, CSS, and vanilla JavaScript and is packaged with the backend in a single executable JAR.
 
-A single Spring Boot 3.5 app serves the static pages (HTML, vanilla CSS/JS) and a small REST API: live GitHub stats, read-only site settings, coding-practice stats and a Gemini chatbot.
+## Explore the site
 
-## Contents
-
-1. [Pages](#pages)
-2. [Tech stack](#tech-stack)
-3. [Requirements](#requirements)
-4. [Environment variables](#environment-variables)
-5. [Run locally](#run-locally)
-6. [Build and test](#build-and-test)
-7. [Deploy](#deploy)
-8. [API](#api)
-9. [Project structure](#project-structure)
-10. [Pre-launch checklist](#pre-launch-checklist)
-
-## Pages
-
-| Page | Path | What it shows |
+| Page | URL | Content |
 | --- | --- | --- |
-| Home | `/index.html` | Landing page |
-| About | `/pages/portfolio/about.html` | Profile, selected work (case studies), all projects, tools, journey, contact |
-| Projects | `/pages/portfolio/projects.html` | Every MTD Studio project with filters |
-| Other | `/pages/portfolio/{skills,education,experience,practice,contact,auction}.html` | Older profile pages, not linked from the menu |
+| Home | `/` | Introduction and featured work |
+| About | `/about` | Profile, tools, and background |
+| Projects | `/projects` | Filterable catalog of MTD Studio projects |
+| Project details | `/projects/{id}` | Individual project pages |
+| CV | `/cv` | Online résumé |
 
-Project data lives in `static/assets/data/projects.json`; stars, language and last push come live from GitHub via `GET /api/github/repos`.
-
-Navigation is a "Dynamic Island" component: `assets/js/shared/island.js` + `assets/css/shared/island.css`. Edit the `NAV` array at the top of `island.js` to change the menu.
-
-## Tech stack
-
-- **Backend:** Java 25, Spring Boot 3.5.16 (Spring MVC, Spring Data JPA/Hibernate), MySQL Connector/J, Lombok, Jsoup.
-- **Frontend:** HTML5, vanilla JavaScript (ES6+), vanilla CSS, Font Awesome 6. The API base URL is `http://localhost:8080` in local dev and same-origin in production (`assets/js/shared/config.js`).
-- **Cloud services:** Aiven MySQL (SSL), Google Gemini API.
-- **Tests:** JUnit 5, Mockito, Spring Boot Starter Test.
-
-## Requirements
-
-- JDK 25 (the Docker image uses Temurin 25).
-- Maven 3.9+.
-- MySQL 8.0+ (local or cloud, e.g. Aiven).
-- A Google AI Studio key (`GEMINI_API_KEY`).
-
-## Environment variables
-
-All secrets are read from environment variables. Start from the template:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-| Variable | Required | Default | Description |
-| --- | :---: | :---: | --- |
-| `DB_URL` | Yes | - | JDBC URL, e.g. `jdbc:mysql://HOST:PORT/DB?sslMode=REQUIRED&serverTimezone=UTC` |
-| `DB_USER` | Yes | - | MySQL user |
-| `DB_PASS` | Yes | - | MySQL password |
-| `GEMINI_API_KEY` | Yes | - | Gemini API key from Google AI Studio |
-| `PORT` | No | `8080` | HTTP port (set automatically on Render/Railway) |
-| `SPRING_PROFILES_ACTIVE` | No | - | Set to `prod` in production: Hibernate runs with `ddl-auto=validate` and lazy init is off |
-| `DDL_AUTO` | No | `update` | Hibernate `ddl-auto` when the `prod` profile is not active |
-| `ALLOWED_ORIGINS` | No | `*` | Comma-separated CORS origins, e.g. `https://hoangmanhtruong.dev` |
-
-The GitHub account shown on the site is the Spring property `github.owner` (default `hoangmanhtruong-dev`).
+The project catalog is maintained in [`projects.json`](backend/src/main/resources/static/assets/data/projects.json). GitHub repository data adds star counts, primary languages, and recent activity.
 
 ## Run locally
 
-Windows (loads `.env` from the repo root, then runs Spring Boot):
+You need **JDK 25**, **Maven 3.9+**, a **MySQL 8** database, and a **Gemini API key**. You can use an existing MySQL instance or a hosted database such as Aiven.
 
-```powershell
-.\run-backend.ps1
+1. Create or select a MySQL database for the application.
+2. Copy the configuration template from the repository root.
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+3. Set the database credentials and Gemini key in `.env`. Remove the `SPRING_PROFILES_ACTIVE=prod` line for local development so Hibernate can initialize the tables with its default `DDL_AUTO=update` setting.
+4. Start the server from the repository root.
+
+   ```powershell
+   .\run-backend.ps1
+   ```
+
+   The PowerShell script loads `.env`. If you already exported the variables in your shell, you can run `mvn -f backend/pom.xml spring-boot:run` directly.
+
+5. Open [localhost:8080](http://localhost:8080).
+
+### Configuration
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `DB_URL` | Required | MySQL JDBC URL, such as `jdbc:mysql://localhost:3306/portfolio`. Use the TLS options supplied by your hosted database provider. |
+| `DB_USER` | Required | MySQL username |
+| `DB_PASS` | Required | MySQL password |
+| `GEMINI_API_KEY` | Required | Key for the Gemini chatbot |
+| `PORT` | `8080` | HTTP port |
+| `SPRING_PROFILES_ACTIVE` | Unset | Set to `prod` to validate the database schema at startup |
+| `DDL_AUTO` | `update` | Hibernate schema behavior outside the `prod` profile |
+| `ALLOWED_ORIGINS` | `*` | Comma-separated origins permitted to make cross-origin API requests |
+| `GITHUB_OWNER` | `hoangmanhtruong-dev` | GitHub account used for repository metadata |
+
+Keep `.env` local. The file is excluded by Git.
+
+## Test and build
+
+Run these commands from the repository root. The test suite covers page routing and GitHub repository caching and runs without a live database.
+
+```bash
+mvn clean package
 ```
 
-Or with Maven directly (set the environment variables first):
-
-```powershell
-Set-Location backend
-mvn spring-boot:run
-```
-
-Then open http://localhost:8080. Internal links use root-absolute paths (`/pages/...`, `/assets/...`), so open pages through the server, not as local files.
-
-## Build and test
-
-Tests are unit tests (JUnit 5 + Mockito) and need no database.
-
-```powershell
-mvn test                         # run tests
-mvn clean package -DskipTests    # build the JAR
-java -jar backend/target/portfolio-0.0.1-SNAPSHOT.jar
-```
+To run only the tests, use `mvn test`. The packaged application is available at `backend/target/portfolio-0.0.1-SNAPSHOT.jar`.
 
 ## Deploy
 
-### Render / Railway (recommended)
+Apply [`backend/database/schema.sql`](backend/database/schema.sql) to the target MySQL database before starting with the `prod` profile. Configure the database credentials, Gemini key, `SPRING_PROFILES_ACTIVE=prod`, and the allowed origins on the hosting platform. Use HTTPS for the public site.
 
-1. Create a web service from this GitHub repository.
-2. Build command: `mvn clean package -DskipTests`
-3. Start command: `java -XX:+UseSerialGC -Xss256k -XX:MaxRAMPercentage=70.0 -jar backend/target/portfolio-0.0.1-SNAPSHOT.jar`
-4. Set environment variables: `SPRING_PROFILES_ACTIVE=prod`, `DB_URL`, `DB_USER`, `DB_PASS`, `ALLOWED_ORIGINS`, `GEMINI_API_KEY`.
+### Executable JAR
 
-The platform provides `$PORT` and HTTPS. With the `prod` profile, create the tables first with [backend/database/schema.sql](backend/database/schema.sql).
+Build from the repository root with `mvn clean package`. Export the production environment variables before starting the JAR.
+
+```bash
+java -jar backend/target/portfolio-0.0.1-SNAPSHOT.jar
+```
+
+On platforms that supply `PORT`, Spring Boot uses that value automatically.
 
 ### Docker
 
-[backend/Dockerfile](backend/Dockerfile) is a multi-stage build (Temurin 25 Alpine):
+Build with `backend/` as the context. The command below maps port 8080 and assumes the database is reachable from the container.
 
 ```bash
-cd backend
-docker build -t mtruong-portfolio:latest .
-docker run -d --name mtruong-web --restart always -p 8080:8080 \
-  --env-file ../.env -e SPRING_PROFILES_ACTIVE=prod \
-  mtruong-portfolio:latest
+docker build -t mtd-portfolio ./backend
+docker run --rm --name mtd-portfolio --env-file .env -e SPRING_PROFILES_ACTIVE=prod -e PORT=8080 -p 8080:8080 mtd-portfolio
 ```
 
-### Linux VPS (systemd)
+## API reference
 
-1. Build the JAR (`mvn clean package -DskipTests`) and copy `backend/target/portfolio-0.0.1-SNAPSHOT.jar` to `/opt/portfolio/app.jar`.
-2. Create `/opt/portfolio/.env`.
-3. Create `/etc/systemd/system/portfolio.service`:
-   ```ini
-   [Unit]
-   Description=Hoang Manh Truong Portfolio Service
-   After=network.target
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| GET | `/api/github/repos` | Repository metadata with a one-hour cache |
+| GET | `/api/codelearn/stats/{username}` | CodeLearn profile statistics |
+| GET | `/api/hackerrank/stats/{username}` | HackerRank profile statistics |
+| GET | `/api/settings/{key}` | Read a value from the `system_setting` table, such as `hero_image_url` |
+| POST | `/api/ai/chat` | Send a JSON body such as `{"prompt":"What has MTD Studio built?"}` and receive a `response` field |
 
-   [Service]
-   User=www-data
-   WorkingDirectory=/opt/portfolio
-   EnvironmentFile=/opt/portfolio/.env
-   ExecStart=/usr/bin/java -Xms128m -Xmx384m -jar /opt/portfolio/app.jar
-   Restart=always
-   RestartSec=10
+## Repository layout
 
-   [Install]
-   WantedBy=multi-user.target
-   ```
-4. Enable and start it:
-   ```bash
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now portfolio
-   ```
-
-## API
-
-All endpoints are public and read-only, except the chatbot.
-
-| Area | Endpoints |
+| Location | Contents |
 | --- | --- |
-| GitHub | `GET /api/github/repos`: stars, language and last push for the owner's repositories (cached 1 hour) |
-| Coding stats | `GET /api/codelearn/stats/{username}`, `GET /api/hackerrank/stats/{username}` |
-| Settings | `GET /api/settings/{key}`, e.g. `hero_image_url` for the home page. Values are edited in the `system_setting` table directly. |
-| AI | `POST /api/ai/chat` with `{"prompt": "..."}` (Gemini chatbot) |
+| [`backend/src/main/java/com/love/portfolio/`](backend/src/main/java/com/love/portfolio/) | Spring MVC routes, profile endpoints, and Gemini integration |
+| [`backend/src/main/resources/static/`](backend/src/main/resources/static/) | HTML pages and frontend assets |
+| [`backend/src/main/resources/static/assets/data/`](backend/src/main/resources/static/assets/data/) | Project catalog and technical-note metadata |
+| [`backend/src/test/`](backend/src/test/) | JUnit and Mockito tests |
+| [`backend/database/`](backend/database/) | MySQL schema |
+| [`backend/Dockerfile`](backend/Dockerfile) | Multi-stage build with Maven and Eclipse Temurin 25 |
 
-## Project structure
+## Contact
 
-```text
-.
-├── .env.example                 # environment variable template
-├── pom.xml                      # Maven root (reactor)
-├── run-backend.ps1              # Windows run script
-└── backend/
-    ├── Dockerfile
-    ├── pom.xml                  # Spring Boot 3.5, Java 25
-    ├── database/schema.sql
-    └── src/
-        ├── main/java/com/love/portfolio/    # packaged by feature
-        │   ├── common/
-        │   │   ├── config/      # WebConfig (CORS)
-        │   │   └── integration/ # Gemini client
-        │   ├── profile/         # settings, GitHub repos, coding stats
-        │   └── ai/              # chatbot
-        ├── main/resources/
-        │   ├── application.properties
-        │   ├── application-prod.properties
-        │   └── static/
-        │       ├── index.html
-        │       ├── pages/portfolio/
-        │       └── assets/
-        │           ├── css/{shared,portfolio}/
-        │           ├── js/{shared,portfolio}/
-        │           ├── data/projects.json
-        │           └── images/
-        └── test/                # JUnit 5 + Mockito
-```
+**Hoàng Mạnh Trường** · VNU-UET, Hanoi
 
-## Pre-launch checklist
+[Email](mailto:truongcri0101@gmail.com) · [GitHub](https://github.com/hoangmanhtruong-dev) · [Facebook](https://www.facebook.com/Mtruongdayyy)
 
-- [ ] `SPRING_PROFILES_ACTIVE=prod`, so Hibernate only validates the schema.
-- [ ] `ALLOWED_ORIGINS` lists your real domains instead of `*`.
-- [ ] Any key ever committed to Git (Gemini, MySQL password) has been revoked and regenerated.
-- [ ] `.env` is git-ignored and not in the public repository.
-- [ ] The site runs over HTTPS.
-
-## Author
-
-- **Author:** Hoàng Mạnh Trường (VNU-UET, Hanoi)
-- **Email:** truongcri0101@gmail.com
-- **GitHub:** [hoangmanhtruong-dev](https://github.com/hoangmanhtruong-dev)
-- **Facebook:** [Mtruongdayyy](https://www.facebook.com/Mtruongdayyy)
-- **Copyright:** © 2026 Hoàng Mạnh Trường. All rights reserved.
+© 2026 Hoàng Mạnh Trường. All rights reserved.
