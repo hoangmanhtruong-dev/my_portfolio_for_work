@@ -1,0 +1,59 @@
+<p class="note-lead">Lumina Desktop Widgets adds a macOS-style dock, menu bar, Dynamic Island and desktop widgets to Windows 10 and 11. Apps like this are often built with web technology inside Electron or a WebView. Lumina is not: the README says the whole interface runs in one native Rust host, with no Electron and no WebView. This note collects what the repository's documentation says about that choice.</p>
+
+<figure>
+    <picture>
+        <source srcset="/assets/images/projects/lumina.webp" type="image/webp">
+        <img src="/assets/images/projects/lumina.jpg" alt="Lumina Desktop Widgets: a dock, menu bar and widgets on a Windows desktop" loading="lazy" width="1600" height="1000">
+    </picture>
+    <figcaption>Lumina's Mac-style Desktop Mode on Windows.</figcaption>
+</figure>
+
+<h2>The reason the README gives</h2>
+<p>The introduction states the design and its purpose in one sentence: the interface runs in a single native Rust host, without Electron or a WebView, so it uses almost no CPU while idle. The same paragraph describes the workspace as running smoothly at 120Hz.</p>
+<p>For a desktop widget suite, idle cost matters more than usual. A dock, a clock and a music widget stay on screen all day, so their background CPU and memory use is paid for the entire time the PC is on, not just while someone is looking at them.</p>
+
+<h2>One process for every widget</h2>
+<p>The widget documentation (<code>widgets/README.md</code>) explains how this works in practice. Each widget is a package under <code>widgets/&lt;id&gt;/</code>, and the current packages are App Dock, Clock, Calendar, YouTube Music, Notes and Control Center. They:</p>
+<blockquote><p>share one Rust process, the compositor, wallpaper cache, settings controls, window placement and snap/fuse. No Electron process is started for widget UI.</p></blockquote>
+<p>Another page, <code>docs/widgets.md</code>, adds that all widget windows use Rust/Win32. So instead of one browser runtime per surface, there is a single host that owns shared services, and each widget is native code running inside it.</p>
+
+<h2>What a widget package looks like</h2>
+<p>A package is a small folder with a manifest and Rust source:</p>
+<pre><code>widgets/&lt;id&gt;/
+  widget.json
+  native/
+    mod.rs          # native window, render, input and package-private modules
+    package.rs      # WidgetHost implementation and NativeDefinition factory
+    model.rs        # package-owned config, import and validation</code></pre>
+<p>The manifest declares <code>"runtime": "native"</code> and points at the entry file. A <code>build.rs</code> script discovers the packages automatically, so adding a widget does not mean editing a central registration list. The docs are explicit that discovery happens when the source is built, “not by loading arbitrary DLLs into a running process”.</p>
+
+<h2>Rules that keep idle cost low</h2>
+<p>Running natively does not make an app efficient by itself. The widget docs include a “persistence and material contract” that every package follows. Some of its rules are about cost:</p>
+<ul>
+    <li>Freeze the cached frosted-glass background while a window moves, and refresh it on release.</li>
+    <li>Stop animations and device polling when a widget is hidden.</li>
+    <li>Keep OS calls and expensive work off the UI thread.</li>
+</ul>
+<p>The Control Center widget is an example. It talks to the native Core Audio and display configuration APIs on a private COM worker, “without recording audio or spawning a helper”. For older or slower PCs, the README also mentions a <strong>Low-power mode</strong> that reduces effects and animation frequency.</p>
+
+<h2>Native code also helps with safety</h2>
+<p>The Pro add-on can hide the Windows taskbar. Hiding a system component is risky if the app then crashes, so Lumina runs a separate <code>--taskbar-guard</code> process that restores the taskbar when the app exits or fails. This is part of the app's own process model rather than something a web runtime would provide.</p>
+
+<h2>The trade-offs</h2>
+<p>The repository is also clear about what this costs:</p>
+<ul>
+    <li><strong>Building from source</strong> needs Node.js, Rust with the MSVC toolchain and the Visual Studio C++ Build Tools.</li>
+    <li><strong>Platform support</strong> is Windows 10/11 x64 only; there is no ARM64 or 32-bit build yet.</li>
+    <li><strong>One part still uses a browser.</strong> The Music widget keeps an optional playback and browser adapter for YouTube Music, built separately.</li>
+</ul>
+<p>For users the result is simpler: the portable build does not need Python, Node, Rust or Visual Studio installed. They download a ZIP and run one executable.</p>
+
+<h2>Summary</h2>
+<ul>
+    <li>All of Lumina's UI runs in one native Rust host, with no Electron and no WebView.</li>
+    <li>Widgets are Rust packages discovered at build time and share one process and compositor.</li>
+    <li>A shared contract stops hidden widgets from animating or polling and keeps heavy work off the UI thread.</li>
+    <li>The README's stated result is 120Hz animation and almost no CPU use at idle.</li>
+</ul>
+
+<p class="note-source">Source: the <a href="https://github.com/hoangmanhtruong-dev/lumina-desktop-widgets" target="_blank" rel="noopener noreferrer">lumina-desktop-widgets</a> repository on GitHub (<code>README.md</code>, <code>widgets/README.md</code> and <code>docs/widgets.md</code>). Lumina is released under the MIT License and is based on the original Lumen source code by Nhat Ng.</p>

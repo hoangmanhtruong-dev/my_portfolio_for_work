@@ -1,0 +1,119 @@
+/* CV page (/cv). Loaded after portfolio.css. Screen layout first, then the A4 print layout. */
+
+.cv {
+    width: min(840px, 100% - 32px);
+    margin-inline: auto;
+    padding: clamp(104px, 12vw, 136px) 0 var(--s7);
+}
+
+/* ---------- Toolbar ---------- */
+.cv-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--s2);
+    flex-wrap: wrap; margin-bottom: var(--s3);
+}
+.cv-toolbar-note { color: var(--pf-faint); font-size: 14px; }
+.cv-actions { display: flex; gap: var(--s1); flex-wrap: wrap; }
+
+/* ---------- Sheet ---------- */
+.cv-sheet {
+    background: var(--pf-surface);
+    border: 1px solid var(--pf-line);
+    border-radius: var(--pf-radius);
+    padding: clamp(var(--s3), 6vw, var(--s6));
+}
+
+.cv-head { padding-bottom: var(--s3); border-bottom: 1px solid var(--pf-line); }
+.cv-head h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 700; }
+.cv-role { margin-top: var(--s1); color: var(--pf-muted); font-size: 1.05rem; font-weight: 500; }
+
+.cv-contact {
+    display: flex; flex-wrap: wrap; gap: 6px var(--s3);
+    margin-top: var(--s2); color: var(--pf-muted); font-size: 14px;
+}
+.cv-contact li { display: inline-flex; align-items: center; gap: var(--s1); min-width: 0; overflow-wrap: anywhere; }
+.cv-contact i { color: var(--pf-faint); width: 14px; text-align: center; flex-shrink: 0; }
+.cv-contact a { text-decoration: none; }
+.cv-contact a:hover { color: var(--pf-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.cv-seeking { margin-top: var(--s2); font-size: 15px; }
+.cv-seeking strong { color: var(--pf-accent); font-weight: 600; }
+
+/* ---------- Sections ---------- */
+.cv-section { padding-top: var(--s3); }
+.cv-section h2 {
+    margin-bottom: var(--s2);
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pf-faint);
+}
+.cv-summary { max-width: 68ch; color: var(--pf-text); }
+
+.cv-entry + .cv-entry { margin-top: var(--s2); }
+.cv-entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 4px var(--s2); flex-wrap: wrap; }
+.cv-entry h3 { font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.cv-entry h3 a { text-decoration: none; }
+.cv-entry h3 a:hover { color: var(--pf-accent); text-decoration: underline; text-underline-offset: 3px; }
+.cv-h3-sub { color: var(--pf-muted); font-weight: 500; }
+.cv-when, .cv-tech { color: var(--pf-faint); font-size: 14px; white-space: nowrap; }
+.cv-tech { white-space: normal; }
+.cv-entry p { margin-top: 2px; color: var(--pf-muted); font-size: 15px; max-width: 72ch; }
+.cv-sub { color: var(--pf-muted); }
+
+.cv-bullets { margin-top: 4px; color: var(--pf-muted); font-size: 15px; }
+.cv-bullets li { position: relative; padding-left: 18px; }
+.cv-bullets li + li { margin-top: 2px; }
+.cv-bullets li::before { content: ''; position: absolute; left: 4px; top: 0.75em; width: 5px; height: 5px; border-radius: 50%; background: var(--pf-faint); }
+
+.cv-print-url { display: none; }
+
+.cv-skills { display: grid; gap: var(--s1); }
+.cv-skills > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: var(--s2); }
+.cv-skills dt { font-weight: 600; font-size: 15px; }
+.cv-skills dd { color: var(--pf-muted); font-size: 15px; }
+
+@media (max-width: 560px) {
+    .cv-skills > div { grid-template-columns: 1fr; gap: 0; }
+    .cv-contact { flex-direction: column; }
+}
+
+/* ---------- Print / PDF (A4) ---------- */
+@page { size: A4; margin: 12mm 14mm; }
+
+@media print {
+    html, body.pf { background: #fff !important; color: #000 !important; }
+    body.pf { font-size: 10pt; line-height: 1.38; overflow: visible; }
+    .island, .island-fade, [data-island], .shared-footer, [data-shared-footer], .pf-skip,
+    .page-transition, .cv-toolbar, .cv-contact i, .cv-site-local { display: none !important; }
+
+    .cv { width: auto; padding: 0; }
+    .cv-sheet { background: none; border: 0; border-radius: 0; padding: 0; box-shadow: none; }
+    .cv * { color: #000 !important; box-shadow: none !important; text-shadow: none !important; }
+    .cv a { text-decoration: none; }
+
+    .cv-head { padding-bottom: 8pt; border-bottom: 0.75pt solid #000; }
+    .cv-head h1 { font-size: 20pt; letter-spacing: -0.02em; }
+    .cv-role { margin-top: 2pt; font-size: 11pt; }
+    .cv-contact { margin-top: 5pt; gap: 2pt 12pt; font-size: 8.5pt; }
+    .cv-seeking { margin-top: 6pt; font-size: 10pt; }
+
+    .cv-section { padding-top: 8pt; break-inside: auto; }
+    .cv-section h2 { margin-bottom: 4pt; font-size: 9pt; letter-spacing: 0.1em; break-after: avoid; }
+    .cv-summary { max-width: none; }
+
+    .cv-entry { break-inside: avoid; }
+    .cv-entry + .cv-entry { margin-top: 6pt; }
+    .cv-entry h3 { font-size: 10.5pt; }
+    .cv-entry p, .cv-bullets, .cv-skills dt, .cv-skills dd { font-size: 9.5pt; max-width: none; }
+    .cv-when, .cv-tech { font-size: 9pt; }
+    .cv-h3-sub, .cv-when, .cv-tech, .cv-sub, .cv-print-url { color: #333 !important; }
+    .cv-print-url { display: inline; font-size: 8.5pt; font-weight: 400; }
+    .cv-print-url a { color: #333 !important; }
+    /* backgrounds are not printed, so the bullet is a text glyph */
+    .cv-bullets li { padding-left: 11pt; }
+    .cv-bullets li::before { content: '•'; background: none; width: auto; height: auto; left: 2pt; top: 0; border-radius: 0; }
+
+    .cv-skills { gap: 3pt; }
+    .cv-skills > div { grid-template-columns: 70pt minmax(0, 1fr); gap: 8pt; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cv a, .cv button { transition: none; }
+}

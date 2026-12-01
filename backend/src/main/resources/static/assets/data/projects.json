@@ -1,0 +1,219 @@
+{
+  "owner": "hoangmanhtruong-dev",
+  "projects": [
+    {
+      "id": "lumina",
+      "name": "Lumina Desktop Widgets",
+      "repo": "lumina-desktop-widgets",
+      "category": "windows",
+      "featured": true,
+      "started": "2026-11",
+      "tagline": "A macOS-style dock, menu bar, Dynamic Island and desktop widgets for Windows 10/11.",
+      "description": "Every surface runs in a single native Rust host with no Electron or WebView, so it renders at 120Hz and uses almost no CPU when idle.",
+      "highlights": [
+        "App Dock, SMTC music widget, clocks, calendar, notes, Pomodoro and system monitor",
+        "Pro add-on with a menu bar, Dynamic Island and a frosted-glass dock with magnification",
+        "Safely hides the Windows taskbar, with a guard process that restores it after a crash",
+        "Weather from MET Norway with no API key required"
+      ],
+      "caseStudy": {
+        "problem": "People who like a tidy, macOS-style workspace on Windows need a dock, menu bar and widgets that look good without slowing the PC down.",
+        "approach": "All UI runs in one native Rust host instead of Electron or a WebView, and a separate --taskbar-guard process restores the Windows taskbar if the app exits or crashes.",
+        "outcome": "Animations run at 120Hz while the app uses almost no CPU at idle, and it ships both through the Microsoft Store and as a portable ZIP."
+      },
+      "tech": ["Rust", "Windows API", "120Hz"],
+      "image": "/assets/images/projects/lumina.jpg",
+      "focus": "70% 50%",
+      "links": {
+        "github": "https://github.com/hoangmanhtruong-dev/lumina-desktop-widgets",
+        "web": "https://hoangmanhtruong-dev.github.io/lumina-desktop-widgets-support/"
+      }
+    },
+    {
+      "id": "fileflow",
+      "name": "FileFlow Studio",
+      "repo": "fileflow-studio",
+      "category": "windows",
+      "featured": true,
+      "started": "2026-10",
+      "tagline": "An offline Windows toolkit for batch renaming, PDFs, Office files, OCR and images.",
+      "description": "Every write is journaled before it touches the disk, so any action can be undone, even if the app crashes or the power goes out halfway through.",
+      "highlights": [
+        "Live preview of 100,000 files in about 0.3 s",
+        "PDF Studio: merge, split, compress, password-protect, watermark and number pages",
+        "Offline OCR in English, Vietnamese, French and Simplified Chinese",
+        "File Explorer right-click menu and the bfr command-line tool"
+      ],
+      "caseStudy": {
+        "problem": "Small file jobs such as renaming hundreds of photos, merging PDFs or OCR-ing a scan are spread across many tools, and private documents like contracts and ID scans should never leave the PC.",
+        "approach": "Everything runs locally, and a write-ahead journal records each step before it touches the disk, so interrupted runs are recovered on the next launch and every action can be undone.",
+        "outcome": "A CI performance gate checks that a live preview of 100,000 files finishes in about 0.3 s (~292 ms measured) using ~73 MB of memory."
+      },
+      "tech": ["C#", ".NET", "WPF", "PDFsharp"],
+      "image": "/assets/images/projects/fileflow.jpg",
+      "focus": "0% 0%",
+      "links": {
+        "github": "https://github.com/hoangmanhtruong-dev/fileflow-studio"
+      }
+    },
+    {
+      "id": "quick-audio",
+      "name": "Quick Audio Switcher",
+      "repo": "quick_audio_switcher",
+      "category": "windows",
+      "featured": true,
+      "started": "2026-11",
+      "tagline": "Switch audio devices, set per-app volume and mute your mic with hotkeys.",
+      "description": "A system tray app that talks directly to the Windows Core Audio APIs. The core app is free, and Pro is a one-time purchase on the Microsoft Store.",
+      "highlights": [
+        "Switch speakers, headphones and microphones with global hotkeys",
+        "Per-app volume with Alt + mouse wheel",
+        "Dynamic Island with media, calendar, Pomodoro, Wi-Fi and Bluetooth",
+        "Elgato Stream Deck plugin and a local REST/WebSocket API"
+      ],
+      "tech": ["C#", ".NET 8", "WPF", "Core Audio"],
+      "image": "/assets/images/projects/quick-audio.jpg",
+      "focus": "50% 50%",
+      "links": {
+        "github": "https://github.com/hoangmanhtruong-dev/quick_audio_switcher",
+        "store": "https://apps.microsoft.com/detail/9PC7TTDCCN2V"
+      }
+    },
+    {
+      "id": "auradesk",
+      "name": "AuraDesk",
+      "repo": "auradesk_app",
+      "category": "windows",
+      "featured": true,
+      "started": "2026-11",
+      "tagline": "Safe Windows 11 desktop personalization that can always be undone.",
+      "description": "Brings light/dark mode, accent colors, wallpapers, cursors, widgets and automation into one app. It needs no administrator rights and only writes to HKEY_CURRENT_USER.",
+      "highlights": [
+        "Undo for each change, plus Panic Revert to restore the original state",
+        "Library of 36 theme presets with live preview",
+        "Switches themes by time of day, sunrise/sunset or the app in use",
+        "Bento widgets, Dynamic Island and a flip-clock screen saver"
+      ],
+      "tech": ["Tauri 2", "Rust", "React", "TypeScript"],
+      "image": "/assets/images/projects/auradesk.jpg",
+      "focus": "50% 50%",
+      "links": {
+        "github": "https://github.com/hoangmanhtruong-dev/auradesk_app"
+      }
+    },
+    {
+      "id": "habitgrid",
+      "name": "HabitGrid",
+      "repo": "daily_widget_habit",
+      "category": "windows",
+      "featured": false,
+      "started": "2026-11",
+      "tagline": "A local-first habit tracker, planner and focus timer for Windows.",
+      "description": "Habits, journal entries and settings are stored in a SQLite database on your PC. Optional integrations connect to outside services only when you configure them.",
+      "highlights": [
+        "Bento-style Today dashboard, heatmaps and a Matrix Board",
+        "Time-blocking planner and goals from one month to five years",
+        "Pomodoro, Flowmodoro and a Dynamic Island widget",
+        "Encrypted backups, CSV/JSON export and 4 interface languages"
+      ],
+      "tech": ["C#", ".NET 10", "WinUI 3", "SQLite"],
+      "image": "/assets/images/projects/habitgrid.jpg",
+      "focus": "50% 50%",
+      "links": {
+        "github": "https://github.com/hoangmanhtruong-dev/daily_widget_habit",
+        "web": "https://hoangmanhtruong-dev.github.io/daily_widget_habit/"
+      }
+    },
+    {
+      "id": "offline-pdf",
+      "name": "Offline PDF Toolbox",
+      "repo": "offline_pdf_toolbox",
+      "category": "windows",
+      "featured": false,
+      "started": "2026-10",
+      "tagline": "Merge, split, compress and organize PDFs entirely offline.",
+      "description": "Files never leave your PC: the app blocks all network requests at the session level and never overwrites the original file.",
+      "highlights": [
+        "6 split modes and up to 90% smaller scanned files",
+        "Drag-and-drop page grid with up to 50 undo steps",
+        "Batch image-to-PDF conversion and page rotation",
+        "One-time Pro upgrade through the Microsoft Store"
+      ],
+      "tech": ["Electron", "TypeScript", "qpdf", ".NET"],
+      "image": "/assets/images/projects/offline-pdf.jpg",
+      "focus": "50% 0%",
+      "links": {
+        "github": "https://github.com/hoangmanhtruong-dev/offline_pdf_toolbox"
+      }
+    },
+    {
+      "id": "mastervoca",
+      "name": "MasterVoca",
+      "repo": "mastervoca",
+      "category": "learning",
+      "featured": false,
+      "started": "2026-11",
+      "tagline": "TOEIC and VSTEP practice built on a solid vocabulary foundation.",
+      "description": "A Windows app with a web version that works offline. Questions you get wrong add the related words to your notebook and review schedule.",
+      "highlights": [
+        "Full and short TOEIC and VSTEP tests with a timer",
+        "Estimated scores on each exam's own scale",
+        "No account needed; sign-in is only for sync and leaderboards",
+        "Original content, reviewed by a person before release"
+      ],
+      "tech": ["Next.js 16", "React 19", "Tauri 2", "Supabase"],
+      "image": "/assets/images/projects/mastervoca.png",
+      "imageFit": "contain",
+      "focus": "50% 50%",
+      "links": {
+        "github": "https://github.com/hoangmanhtruong-dev/mastervoca"
+      }
+    },
+    {
+      "id": "edutest",
+      "name": "EduTest",
+      "repo": "edteach_web_mtd",
+      "category": "learning",
+      "featured": false,
+      "started": "2026-10",
+      "tagline": "AI-assisted test writing, grading and teaching tools for Vietnamese teachers.",
+      "description": "Brings teachers' repetitive work into one web platform: writing tests with formulas and diagrams, shuffling test versions, exporting to Word and grading.",
+      "highlights": [
+        "AI question generation, with a second agent that checks the answers",
+        "A4 test editor with KaTeX and an SVG drawing tool",
+        "Answer-sheet grading (OMR) from a webcam or phone camera",
+        "Student portal and result reports"
+      ],
+      "tech": ["Next.js", "FastAPI", "Supabase", "Python"],
+      "image": "/assets/images/projects/edutest.jpg",
+      "focus": "65% 0%",
+      "links": {
+        "github": "https://github.com/hoangmanhtruong-dev/edteach_web_mtd",
+        "web": "https://ed-teach-rust.vercel.app"
+      }
+    },
+    {
+      "id": "ai-survival",
+      "name": "AI Survival Store",
+      "repo": "ai_survival_web",
+      "category": "web",
+      "featured": false,
+      "started": "2026-10",
+      "tagline": "A gamified digital-services store run by an AI agent.",
+      "description": "The story: a cat-shaped “AI developer” must earn 7,000,000 VND in 60 days. The project pairs a Next.js storefront with a background daemon controlled through Telegram.",
+      "highlights": [
+        "PayOS/VietQR payments with automatic delivery",
+        "Gemini-powered CV feedback and tarot readings",
+        "Daemon runs scheduled tasks and takes commands over Telegram",
+        "Hunger bar, live terminal and supporter hall of fame"
+      ],
+      "tech": ["Next.js 16", "Supabase", "Gemini", "PayOS"],
+      "image": null,
+      "icon": "fa-cat",
+      "links": {
+        "github": "https://github.com/hoangmanhtruong-dev/ai_survival_web",
+        "web": "https://ai-survival-store.vercel.app"
+      }
+    }
+  ]
+}

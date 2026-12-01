@@ -1,0 +1,51 @@
+/* Home page (/). Loaded after portfolio/portfolio.css. */
+
+.home-hero { padding-bottom: var(--s5); }
+.home-hero h1 { max-width: 18ch; }
+.home-tight { padding-block: var(--s6); }
+
+/* MTD Studio teaser */
+.home-studio {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(var(--s4), 6vw, var(--s6));
+    align-items: center; padding: clamp(var(--s3), 5vw, var(--s5));
+    border: 1px solid var(--pf-line-strong); border-radius: var(--pf-radius); background: var(--pf-surface);
+}
+.home-studio h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; }
+.home-studio p { margin-top: var(--s2); max-width: 46ch; color: var(--pf-muted); }
+.home-studio .pf-actions { margin-top: var(--s3); }
+.home-studio-apps { display: grid; }
+.home-studio-apps:empty { display: none; }
+.home-studio-apps a {
+    display: flex; align-items: center; gap: 14px; padding: 12px 0;
+    border-bottom: 1px solid var(--pf-line); text-decoration: none; transition: color .2s ease;
+}
+.home-studio-apps li:first-child a { border-top: 1px solid var(--pf-line); }
+.home-studio-apps a:hover { color: var(--pf-accent); }
+.home-studio-apps strong { display: block; font-weight: 600; font-size: 15px; }
+.home-studio-apps small { display: block; color: var(--pf-faint); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.home-studio-apps a > div { flex: 1; min-width: 0; }
+.home-studio-apps i { color: var(--pf-faint); font-size: 12px; transition: transform .2s ease; }
+.home-studio-apps a:hover i { color: var(--pf-accent); transform: translateX(2px); }
+.home-studio-apps a.is-store small { color: var(--pf-muted); }
+
+/* Latest notes */
+.home-notes { display: grid; }
+.home-notes li { border-top: 1px solid var(--pf-line); }
+.home-notes li:last-child { border-bottom: 1px solid var(--pf-line); }
+.home-notes a {
+    display: grid; grid-template-columns: 140px minmax(0, 1fr) auto; gap: var(--s3); align-items: baseline;
+    padding: var(--s3) 0; text-decoration: none;
+}
+.home-notes time { color: var(--pf-faint); font-size: 14px; font-variant-numeric: tabular-nums; }
+.home-notes strong { display: block; font-size: 1.1rem; letter-spacing: -0.02em; font-weight: 600; transition: color .2s ease; }
+.home-notes span { display: block; margin-top: 4px; color: var(--pf-muted); font-size: 15px; max-width: 62ch; }
+.home-notes i { color: var(--pf-faint); transition: transform .2s ease; }
+.home-notes a:hover strong, .home-notes a:hover i { color: var(--pf-accent); }
+.home-notes a:hover i { transform: translateX(3px); }
+
+@media (max-width: 760px) {
+    .home-tight { padding-block: var(--s5); }
+    .home-studio { grid-template-columns: 1fr; }
+    .home-notes a { grid-template-columns: minmax(0, 1fr) auto; gap: 4px var(--s2); }
+    .home-notes time { grid-column: 1 / -1; }
+}

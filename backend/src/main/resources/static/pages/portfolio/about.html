@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoàng Mạnh Trường — IT student &amp; app builder</title>
+    <meta name="description" content="Hoàng Mạnh Trường, a second-year IT student at VNU-UET in Hanoi who builds Windows apps and web tools under the name MTD Studio.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Hoàng Mạnh Trường — IT student &amp; app builder">
+    <meta property="og:description" content="Second-year IT student at VNU-UET. I build Windows apps and web tools under the name MTD Studio.">
+    <meta property="og:image" content="/assets/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#09090b">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) {}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preload" as="image" href="/assets/images/portrait.webp" type="image/webp">
+    <link rel="stylesheet" href="/assets/css/shared/common.css">
+    <link rel="stylesheet" href="/assets/css/shared/island.css">
+    <script src="/assets/js/shared/island.js" defer></script>
+    <link rel="stylesheet" href="/assets/css/portfolio/portfolio.css">
+</head>
+<body class="pf">
+    <a class="pf-skip" href="#main">Skip to content</a>
+    <nav data-island aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/projects">Projects</a>
+        <a href="/studio">Studio</a>
+        <a href="/cv">CV</a>
+        <a href="/notes">Notes</a>
+    </nav>
+
+    <main id="main">
+        <section class="pf-hero" aria-labelledby="hero-title">
+            <div class="pf-container">
+                <div class="pf-hero-grid">
+                    <div class="pf-reveal">
+                        <p class="pf-intro-line"><strong>Hoàng Mạnh Trường</strong> · IT student at VNU-UET</p>
+                        <h1 id="hero-title">I build small software that makes <span class="pf-dim">everyday work easier.</span></h1>
+                        <p class="pf-hero-copy">I'm a second-year Information Technology student at VNU University of Engineering and Technology in Hanoi. Outside class, I turn small everyday problems into Windows apps and web tools, and publish them under the name MTD Studio.</p>
+                        <div class="pf-actions">
+                            <a class="pf-btn pf-btn-primary" href="#work">View projects <i class="fa-solid fa-arrow-down"></i></a>
+                            <a class="pf-btn" href="https://github.com/hoangmanhtruong-dev" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                            <a class="pf-btn" href="#contact">Contact</a>
+                        </div>
+                    </div>
+                    <figure class="pf-portrait pf-reveal">
+                        <picture>
+                            <source srcset="/assets/images/portrait.webp" type="image/webp">
+                            <img src="/assets/images/portrait.jpg" alt="Hoàng Mạnh Trường standing by a lake" width="720" height="900" fetchpriority="high">
+                        </picture>
+                        <figcaption><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Hanoi, Vietnam · VNU-UET, cohort K70</figcaption>
+                    </figure>
+                </div>
+
+                <div class="pf-now pf-reveal" aria-label="What I'm doing now">
+                    <span class="pf-now-label">Now</span>
+                    <div class="pf-now-item"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span>Second year of IT at VNU-UET</span></div>
+                    <div class="pf-now-item" data-now-latest><i class="fa-solid fa-code-commit" aria-hidden="true"></i><span>Building apps as MTD Studio</span></div>
+                    <div class="pf-now-item"><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span>Internship search <small>· from mid-2027</small></span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pf-section" id="work" data-island-label="Selected work" aria-labelledby="work-title">
+            <div class="pf-container">
+                <header class="pf-section-head pf-reveal">
+                    <div>
+                        <span class="pf-kicker">Selected work</span>
+                        <h2 id="work-title">Two projects I'm most proud of</h2>
+                        <p>The problem each one solves, the key decision behind it, and what came out of it.</p>
+                    </div>
+                </header>
+                <div class="pf-cases" data-cases></div>
+            </div>
+        </section>
+
+        <section class="pf-section" id="more" data-island-label="More projects" aria-labelledby="more-title">
+            <div class="pf-container">
+                <header class="pf-section-head pf-reveal">
+                    <div>
+                        <span class="pf-kicker">More projects</span>
+                        <h2 id="more-title">Everything else I've built</h2>
+                    </div>
+                    <div class="pf-filters" data-filters role="group" aria-label="Filter projects"></div>
+                </header>
+                <div class="pf-grid" data-catalog="rest" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="pf-section" id="principles" data-island-label="How I work" aria-labelledby="principles-title">
+            <div class="pf-container">
+                <header class="pf-section-head pf-reveal">
+                    <div>
+                        <span class="pf-kicker">How I work</span>
+                        <h2 id="principles-title">Principles that show up in every app</h2>
+                    </div>
+                </header>
+                <div class="pf-principles">
+                    <article class="pf-principle pf-reveal">
+                        <i class="fa-solid fa-plane-slash" aria-hidden="true"></i>
+                        <h3>Works offline</h3>
+                        <p>Data stays on the user's device. Accounts and sync are optional extras.</p>
+                    </article>
+                    <article class="pf-principle pf-reveal">
+                        <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                        <h3>Everything can be undone</h3>
+                        <p>Changes to files and settings are recorded first, so a mistake is never permanent.</p>
+                    </article>
+                    <article class="pf-principle pf-reveal">
+                        <i class="fa-solid fa-feather" aria-hidden="true"></i>
+                        <h3>Light and fast</h3>
+                        <p>Native code where it matters, and close to zero CPU while running in the background.</p>
+                    </article>
+                    <article class="pf-principle pf-reveal">
+                        <i class="fa-solid fa-language" aria-hidden="true"></i>
+                        <h3>Made for Vietnamese users</h3>
+                        <p>Vietnamese is supported from day one, alongside English and other languages.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="pf-section" id="stack" data-island-label="Tools" aria-labelledby="stack-title">
+            <div class="pf-container">
+                <header class="pf-section-head pf-reveal">
+                    <div>
+                        <span class="pf-kicker">Tools</span>
+                        <h2 id="stack-title">What I build with</h2>
+                        <p>Taken from the languages and frameworks in my GitHub repositories.</p>
+                    </div>
+                </header>
+                <div class="pf-stack pf-reveal">
+                    <div class="pf-stack-group">
+                        <h3><i class="fa-brands fa-windows" aria-hidden="true"></i> Desktop</h3>
+                        <ul>
+                            <li>C# / .NET<span>WPF, WinUI 3</span></li>
+                            <li>Rust<span>Lumina, AuraDesk</span></li>
+                            <li>Tauri 2<span>AuraDesk, MasterVoca</span></li>
+                            <li>Electron<span>Offline PDF Toolbox</span></li>
+                        </ul>
+                    </div>
+                    <div class="pf-stack-group">
+                        <h3><i class="fa-solid fa-globe" aria-hidden="true"></i> Web</h3>
+                        <ul>
+                            <li>TypeScript<span>Main language</span></li>
+                            <li>Next.js / React<span>EduTest, MasterVoca</span></li>
+                            <li>Tailwind CSS<span>AI Survival Store</span></li>
+                            <li>HTML / CSS / JS<span>This website</span></li>
+                        </ul>
+                    </div>
+                    <div class="pf-stack-group">
+                        <h3><i class="fa-solid fa-database" aria-hidden="true"></i> Backend &amp; data</h3>
+                        <ul>
+                            <li>Supabase / PostgreSQL<span>Sync and accounts</span></li>
+                            <li>Python / FastAPI<span>EduTest</span></li>
+                            <li>Java / Spring Boot<span>This website</span></li>
+                            <li>SQLite<span>Local-first apps</span></li>
+                        </ul>
+                    </div>
+                    <div class="pf-stack-group">
+                        <h3><i class="fa-solid fa-plug" aria-hidden="true"></i> AI &amp; integrations</h3>
+                        <ul>
+                            <li>Gemini API<span>AI agents</span></li>
+                            <li>Windows APIs<span>Audio, media, OCR</span></li>
+                            <li>Microsoft Store<span>Distribution</span></li>
+                            <li>PayOS / VietQR<span>Payments</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pf-section" id="journey" data-island-label="Journey" aria-labelledby="journey-title">
+            <div class="pf-container">
+                <header class="pf-section-head pf-reveal">
+                    <div>
+                        <span class="pf-kicker">Journey</span>
+                        <h2 id="journey-title">From lecture hall to shipped apps</h2>
+                    </div>
+                </header>
+                <ol class="pf-journey" data-journey>
+                    <li class="pf-step pf-reveal">
+                        <time datetime="2025">2025</time>
+                        <div>
+                            <h3>Started IT at VNU-UET (cohort K70)</h3>
+                            <p>Programming fundamentals, algorithms and software engineering.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="pf-section" id="contact" data-island-label="Contact" aria-labelledby="contact-title">
+            <div class="pf-container">
+                <div class="pf-contact pf-reveal">
+                    <div>
+                        <span class="pf-kicker">Contact</span>
+                        <h2 id="contact-title">Let's build something useful.</h2>
+                        <p>I'm happy to talk about freelance work or feedback on any MTD Studio app. From mid-2027 I'll be looking for an internship.</p>
+                    </div>
+                    <div class="pf-contact-list">
+                        <a href="mailto:truongcri0101@gmail.com"><div><small>Email</small><span>truongcri0101@gmail.com</span></div><i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+                        <a href="https://github.com/hoangmanhtruong-dev" target="_blank" rel="noopener noreferrer"><div><small>GitHub</small><span>hoangmanhtruong-dev</span></div><i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+                        <a href="https://gitranks.com/profile/hoangmanhtruong-dev" target="_blank" rel="noopener noreferrer"><div><small>GitRanks</small><span>hoangmanhtruong-dev</span></div><i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+                        <a href="https://www.facebook.com/Mtruongdayyy" target="_blank" rel="noopener noreferrer"><div><small>Facebook</small><span>Mtruongdayyy</span></div><i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="pf-dialog" id="pf-dialog" aria-labelledby="pf-dialog-title">
+        <button class="pf-dialog-close" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+        <div id="pf-dialog-content"></div>
+    </dialog>
+
+    <footer data-shared-footer></footer>
+    <script src="/assets/js/shared/common.js"></script>
+    <script src="/assets/js/portfolio/portfolio.js"></script>
+</body>
+</html>

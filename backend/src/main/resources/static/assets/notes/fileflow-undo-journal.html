@@ -1,0 +1,56 @@
+<p class="note-lead">FileFlow Studio is an offline Windows toolkit for batch renaming, PDFs, Office files, OCR and images. Its README makes one promise that shapes the whole design: every write is journaled, so you can undo it, even if the app crashes or the power goes out halfway through. This note collects what the repository says about how that works.</p>
+
+<figure>
+    <picture>
+        <source srcset="/assets/images/projects/fileflow.webp" type="image/webp">
+        <img src="/assets/images/projects/fileflow.jpg" alt="FileFlow Studio showing a batch rename with a live preview" loading="lazy" width="1600" height="1000">
+    </picture>
+    <figcaption>Batch rename with a live preview of the new names.</figcaption>
+</figure>
+
+<h2>The problem with batch jobs</h2>
+<p>A batch job touches many files in a row: renaming hundreds of photos, sorting a camera folder into year and month folders, or stripping metadata from a stack of documents. If the process stops in the middle, because the app crashes or the PC loses power, the folder is left half-changed. Some files have their new names, some still have the old ones, and nothing records which is which.</p>
+<p>FileFlow Studio's answer is listed in the README as one of the app's four main points:</p>
+<blockquote><p><strong>Undo for everything.</strong> A write-ahead journal records each step before it touches the disk. Interrupted runs are recovered on the next launch.</p></blockquote>
+
+<h2>What “write-ahead” means</h2>
+<p>A write-ahead journal is a general technique that databases and file systems also use. The rule is about order: first write down what you are about to do, then do it. Because the record always exists before the change, a program that restarts after a crash can read the journal and work out which steps finished and which did not. The same record is what makes undo possible: it describes every change in enough detail to reverse it.</p>
+<p>The README describes the guarantees, not the journal's file format, so this note does not guess at the format either.</p>
+
+<h2>Where the journal lives</h2>
+<p>The solution is split into several projects. The journal sits in the lowest layer, <code>BFR.Core</code>, which the README describes as:</p>
+<blockquote><p>Platform-neutral logic: rename rules, token engine, conflict detection, topological rename planner, write-ahead journal and recovery, watch folders. Targets plain <code>net8.0</code>.</p></blockquote>
+<p>The other parts are built on top of it. The WPF app (<code>BFR.App</code>), the <code>bfr</code> command-line tool (<code>BFR.Cli</code>), and the document and media pipelines (<code>BFR.Documents</code>, <code>BFR.Media</code>) all depend on <code>BFR.Core</code>. Because the core targets plain <code>net8.0</code> with no UI framework, the same journaling and recovery code serves both the desktop app and the CLI.</p>
+
+<h2>Planning before writing</h2>
+<p>A journal can only make a run recoverable if the run itself is well-formed. Before anything is written, FileFlow Studio checks the plan. According to the feature table, the batch renamer has:</p>
+<ul>
+    <li>conflict detection for duplicate names, reserved names and paths longer than <code>MAX_PATH</code>;</li>
+    <li>safe handling of swap chains such as <code>A → B → A</code>;</li>
+    <li>a topological rename planner in <code>BFR.Core</code>.</li>
+</ul>
+<p>Swap chains show why a planner is needed. In general, renaming <code>A</code> to <code>B</code> cannot happen while a file named <code>B</code> still exists, and if <code>B</code> is itself being renamed to <code>A</code>, neither rename can go first without help. The renames have to be put in a valid order, and cycles have to be broken. A topological sort is the standard tool for ordering steps that depend on each other.</p>
+
+<h2>Undo from the command line</h2>
+<p>The journal is not only a recovery mechanism inside the app. The <code>bfr</code> CLI exposes it directly. The README states that every command that writes supports <code>--dry-run</code>, <code>--yes</code> and <code>--format json</code>, and can be reverted with <code>bfr undo</code>:</p>
+<pre><code># Preview a rename without touching anything
+bfr rename "D:\Photos" --preset "Photos by date" --dry-run
+
+# Undo the last operation
+bfr undo --last</code></pre>
+<p>A dry run shows the plan, the real run writes it with a journal, and <code>bfr undo</code> reverses it. Scripts get the same safety net as the app.</p>
+
+<h2>How it is tested</h2>
+<p>A promise like “even if the power goes out” is only worth something if it is tested. The <code>tests/</code> folder is described as holding 1,100+ xUnit and FsCheck tests, UI tests, a performance gate (<code>BFR.PerfGate</code>), benchmarks and stability scripts: <em>soak</em>, <em>chaos</em> and <em>kill-during-apply</em>. The last one names the exact situation the journal exists for: the process being killed while it is applying changes.</p>
+<p>The performance gate also covers real writes. One of its scenarios renames 1,000 real files on an SSD, with a limit of 30 seconds; the README reports about 1.1 seconds measured on its reference machine.</p>
+
+<h2>Summary</h2>
+<ul>
+    <li>Each step is recorded in a write-ahead journal before it touches the disk.</li>
+    <li>Interrupted runs are recovered on the next launch, and every action can be undone.</li>
+    <li>Plans are checked first: conflicts, reserved names, <code>MAX_PATH</code> and swap chains.</li>
+    <li>The journal lives in the platform-neutral core, so the app and the <code>bfr</code> CLI share it.</li>
+    <li>Stability scripts include killing the process while it applies changes.</li>
+</ul>
+
+<p class="note-source">Source: the <a href="https://github.com/hoangmanhtruong-dev/fileflow-studio" target="_blank" rel="noopener noreferrer">fileflow-studio</a> repository on GitHub (README: “Why FileFlow Studio?”, “Command line”, “Architecture” and “Performance”).</p>

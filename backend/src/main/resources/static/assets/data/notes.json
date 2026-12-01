@@ -1,0 +1,20 @@
+[
+  {
+    "slug": "fileflow-undo-journal",
+    "title": "How FileFlow Studio makes every action undoable",
+    "date": "2026-12-01",
+    "summary": "FileFlow Studio records each step in a write-ahead journal before it touches the disk, so batch jobs can be undone and interrupted runs are recovered on the next launch.",
+    "tags": ["FileFlow Studio", "C#", ".NET", "Reliability"],
+    "draft": true,
+    "file": "/assets/notes/fileflow-undo-journal.html"
+  },
+  {
+    "slug": "lumina-native-rust-host",
+    "title": "Why Lumina Desktop Widgets runs in a native Rust host",
+    "date": "2026-12-01",
+    "summary": "Lumina's dock, menu bar and widgets all run in one native Rust process with no Electron and no WebView. Here is what that design looks like, according to the project's own documentation.",
+    "tags": ["Lumina", "Rust", "Windows", "Performance"],
+    "draft": true,
+    "file": "/assets/notes/lumina-native-rust-host.html"
+  }
+]

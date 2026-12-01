@@ -1,4 +1,4 @@
-# Đường dẫn tới file .env ở thư mục gốc
+# Path to the .env file in the repository root
 $envFilePath = "$PSScriptRoot\.env"
 
 if (Test-Path $envFilePath) {
@@ -13,6 +13,6 @@ if (Test-Path $envFilePath) {
     Write-Host "Warning: .env file not found. Make sure environment variables are configured on your system!" -ForegroundColor Yellow
 }
 
-# Chạy Spring Boot backend (pom.xml nằm trong thư mục backend)
+# Run the Spring Boot backend (its pom.xml is in the backend folder)
 Set-Location $PSScriptRoot\backend
 mvn spring-boot:run

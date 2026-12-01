@@ -1,0 +1,102 @@
+:root {
+    /* Dark Theme (Default) */
+    --bg-color: #0b0118;
+    --surface-color: #1a0b2e;
+    --primary-color: #a855f7;
+    --primary-hover: #9333ea;
+    --text-main: #f8fafc;
+    --text-muted: #a78bfa;
+    --accent: #d946ef;
+    --glass-bg: rgba(26, 11, 46, 0.7);
+    --glass-border: rgba(168, 85, 247, 0.2);
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --transition-speed: 0.4s;
+}
+
+[data-theme="light"] {
+    /* Light Theme (Premium Pastel) */
+    --bg-color: #f8fafc;
+    --surface-color: #ffffff;
+    --primary-color: #7c3aed;
+    --primary-hover: #6d28d9;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --accent: #db2777;
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(124, 58, 237, 0.1);
+    --card-shadow: 0 10px 30px rgba(124, 58, 237, 0.1);
+}
+
+/* Scroll Reveal Engine */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal-left.active, .reveal-right.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Staggered Delay Helpers */
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+
+.shared-footer {
+    margin-top: 4rem;
+    padding: 2rem clamp(1rem, 5vw, 4rem);
+    border-top: 1px solid var(--glass-border);
+    background: color-mix(in srgb, var(--surface-color) 82%, transparent);
+}
+
+.shared-footer-inner {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.shared-footer-inner p { margin: 0; color: var(--text-muted); }
+.shared-footer-inner nav { display: flex; gap: 1rem; }
+.shared-footer-inner a { color: var(--text-main); text-decoration: none; opacity: .75; }
+.shared-footer-inner a:hover { opacity: 1; color: var(--primary-color); }
+
+@media (max-width: 768px) {
+    .shared-footer-inner { flex-direction: column; text-align: center; }
+}
+
+/* Public pages do not expose Admin sign-in. */
+#global-admin-modal,
+#admin-login-label,
+#guest-links:has(#admin-login-label),
+.admin-toggle-btn,
+#admin-login-btn,
+#admin-login-modal,
+#admin-bar,
+#admin-fab,
+.sys-modal-overlay#admin-modal,
+.modal-overlay#admin-modal {
+    display: none !important;
+}
